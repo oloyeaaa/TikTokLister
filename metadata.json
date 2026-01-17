@@ -1,0 +1,5 @@
+{
+  "name": "TikTokLister MVP",
+  "description": "An Amazon-to-TikTok Shop listing bridge that automatically rewrites, ensures pet-treat compliance, and publishes product data.",
+  "requestFramePermissions": []
+}
