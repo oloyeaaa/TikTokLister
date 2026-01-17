@@ -12,7 +12,33 @@
         font-family: 'Inter', sans-serif;
         background-color: #f9fafb;
       }
+      #error-display {
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        background: #fee2e2;
+        border: 1px solid #ef4444;
+        color: #991b1b;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        z-index: 9999;
+        font-family: monospace;
+        white-space: pre-wrap;
+      }
     </style>
+    <!-- Shim for process.env used by the Gemini SDK and common JS patterns -->
+    <script>
+      window.process = window.process || { env: { NODE_ENV: 'production' } };
+      window.addEventListener('error', (event) => {
+        const display = document.getElementById('error-display');
+        if (display) {
+          display.style.display = 'block';
+          display.textContent = 'Runtime Error: ' + event.message + '\nAt: ' + event.filename + ':' + event.lineno;
+        }
+      });
+    </script>
 <script type="importmap">
 {
   "imports": {
@@ -26,6 +52,7 @@
 </head>
 <body>
     <div id="root"></div>
+    <div id="error-display"></div>
     <script type="module" src="/index.tsx"></script>
 </body>
 </html>
