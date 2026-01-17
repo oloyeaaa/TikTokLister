@@ -2,10 +2,10 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { AmazonProduct, TikTokListing } from "../types";
 
-// The API key is injected via environment variables on Vercel.
-// We initialize inside the function or ensure process.env exists.
 const getAIClient = () => {
-  const apiKey = process.env.API_KEY || (window as any).process?.env?.API_KEY;
+  // Try to get API key from various possible environment locations
+  const apiKey = process.env.API_KEY;
+  
   if (!apiKey) {
     throw new Error("Gemini API Key is missing. Please set API_KEY in your Vercel Environment Variables.");
   }
